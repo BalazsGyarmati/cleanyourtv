@@ -144,6 +144,17 @@ final class Config {
     final boolean settingsKeyClearTask;
     /** Restart row opens TV Settings About page instead of GLOBAL_ACTION_POWER_DIALOG (power_menu_via_settings). */
     final boolean powerMenuViaSettings;
+    /**
+     * text_shadow: a dark halo behind Home's header text (greeting, clock, date) and the focused app's name, and a
+     * darker fill on the top-bar pills, so they read over light wallpapers without dimming the picture. Set right
+     * after the constructor in load() so the constructor's long argument list stays as it is.
+     */
+    boolean textShadow;
+    /**
+     * edge_scrim: how dark the wallpaper's top and bottom edges are painted, 0 to 60 percent, fading to nothing by a
+     * third of the way in, so the header and the dock band read while the middle of the picture stays as it is.
+     */
+    int edgeScrim;
     /** App library as a round button in the top bar (config.xml library_button); needs app_library. */
     final boolean libraryButton;
     /** The App library pill after the last Home row; false hides it while libraryButton is on (show_library_pill). */
@@ -756,7 +767,7 @@ final class Config {
         Festival festival = json == null ? Festival.NONE : Festival.parse(festivalName(json),
                 string(json, "festival_until", ""), string(json, "greeting", ""), string(json, "accent_color", ""));
 
-        return new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
+        Config cfg = new Config(dock, fillDock, hidden, libraryApps, libraryExcludedApps, liveTv, liveTvAction, liveTvInputId, packageMap(launchActions), packageMap(appLabels),
                 packageMap(appBanners), panelService, panelAction, panelExtra, coocaaSources, inputAction, inputSources, inputUriScheme, Math.max(1, columns),
                 Math.max(0, rowsBelow), animations, advancedEffects, shamsi, greetingName, moduleCards, reducedMotion, bootToLiveTv,
                 openOnStartChoice, dockTitle, dockRow, topMenu, launcherSettingsButton, reorderButton, showNetworkPill, showInputsPill,
@@ -772,6 +783,12 @@ final class Config {
                 dateBelowClock, vpnPill, locale, powerOnHomeAlways, inputsConnectedOnly, inputsCecStateOnly,
                 Math.max(0, Math.min(600, openOnStartNetworkWait)), openOnStartOnWake, iconOnlyVpn, clockFormat, backOpensClock, glowSnap,
                 settingsKeyClearTask, powerMenuViaSettings, settingsButtonPanel);
+        cfg.textShadow = json == null ? res.getBoolean(R.bool.text_shadow)
+                : bool(json, "text_shadow", res.getBoolean(R.bool.text_shadow));
+        int edgeScrim = res.getInteger(R.integer.edge_scrim);
+        if (json != null) edgeScrim = integer(json, "edge_scrim", edgeScrim, 0, 60);
+        cfg.edgeScrim = Math.max(0, Math.min(60, edgeScrim));
+        return cfg;
     }
 
     /**

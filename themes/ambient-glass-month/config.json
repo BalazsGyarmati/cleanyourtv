@@ -55,7 +55,8 @@
     "hold:83:action:android.settings.USER_SETTINGS",
     "4001:tv.sweet.tvplayer",
     "4099:org.xbmc.kodi",
-    "4159:screensaver"
+    "4159:ignore",
+    "hold:4159:com.gathin.overhead"
   ],
   "gamepad_passthrough": true,
   "launch_actions": [

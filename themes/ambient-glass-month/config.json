@@ -60,6 +60,6 @@
   "launch_actions": [
     "com.android.tv.settings=android.settings.USER_SETTINGS"
   ],
-  "home_idle_clock_minutes": 2,
-  "back_opens_clock": true
+  "home_idle_clock_minutes": 0,
+  "back_opens_clock": false
 }

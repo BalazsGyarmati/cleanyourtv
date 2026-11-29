@@ -38,7 +38,8 @@
     "com.tcl.partnercustomizer",
     "com.tcl.suspension",
     "com.tcl.gallery",
-    "com.tcl.tv"
+    "com.tcl.tv",
+    "com.gathin.overhead"
   ],
   "live_tv_package": "com.tcl.tv",
   "app_labels": [
@@ -54,7 +55,7 @@
     "hold:83:action:android.settings.USER_SETTINGS",
     "4001:tv.sweet.tvplayer",
     "4099:org.xbmc.kodi",
-    "4159:ignore"
+    "4159:screensaver"
   ],
   "gamepad_passthrough": true,
   "launch_actions": [

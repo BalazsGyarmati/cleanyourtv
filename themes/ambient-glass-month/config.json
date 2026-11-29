@@ -1,0 +1,63 @@
+{
+  "dock_apps": [
+    "com.netflix.ninja",
+    "com.google.android.youtube.tv",
+    "tv.sweet.tvplayer",
+    "org.xbmc.kodi",
+    "com.yodo1.crossyroad",
+    "com.google.android.youtube.tvmusic",
+    "com.valvesoftware.steamlink"
+  ],
+  "fill_dock": true,
+  "columns": 7,
+  "rows_below_dock": 0,
+  "single_row": false,
+  "background_color": "#05070C",
+  "wallpaper": true,
+  "wallpaper_captions": true,
+  "wallpaper_rotation_minutes": 1440,
+  "wallpaper_order": "sequential",
+  "wallpaper_true_color": false,
+  "wallpaper_dim": 0,
+  "ambient_glow": false,
+  "app_glow": false,
+  "header_white": true,
+  "clock_wallpaper": true,
+  "clock_wallpaper_dim": 25,
+  "dock_glass": true,
+  "dock_opacity": 40,
+  "dock_even_padding": true,
+  "icon_only_buttons": false,
+  "icon_only_inputs": false,
+  "fade_rows": false,
+  "focus_overshoot": false,
+  "advanced_effects": false,
+  "hidden_apps": [
+    "com.tcl.partnercustomizer",
+    "com.tcl.suspension",
+    "com.tcl.gallery",
+    "com.tcl.tv"
+  ],
+  "live_tv_package": "com.tcl.tv",
+  "app_labels": [
+    "com.tcl.tv=Live TV",
+    "com.android.tv.settings=Fiókok"
+  ],
+  "settings_key_keycodes": [
+    83
+  ],
+  "app_keys": [
+    "190:com.google.android.youtube.tv",
+    "4062:com.netflix.ninja",
+    "hold:83:action:android.settings.USER_SETTINGS",
+    "4001:tv.sweet.tvplayer",
+    "4099:org.xbmc.kodi",
+    "4159:ignore"
+  ],
+  "gamepad_passthrough": true,
+  "launch_actions": [
+    "com.android.tv.settings=android.settings.USER_SETTINGS"
+  ],
+  "home_idle_clock_minutes": 2,
+  "back_opens_clock": true
+}

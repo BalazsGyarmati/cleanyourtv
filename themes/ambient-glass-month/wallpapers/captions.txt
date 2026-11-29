@@ -1,0 +1,33 @@
+01-jokulsarlon-iceland.jpg	Jokulsarlon, Iceland
+02-death-valley-usa.jpg	Death Valley, California
+03-green-coast.jpg	Green Hills by the Coast
+04-shrine-pass-road.jpg	Shrine Pass, Colorado
+05-grand-canyon-usa.jpg	Grand Canyon, Arizona
+06-big-sur-fog.jpg	Fog over the hills, Big Sur
+07-colchuck-lake-usa.jpg	Colchuck Lake, Washington
+08-fiordland-new-zealand.jpg	Fiordland, New Zealand
+09-moena-dolomites.jpg	Moena, Dolomites, Italy
+10-geiranger-norway.jpg	Geiranger, Norway
+11-big-sur-bay.jpg	Big Sur Bay, California
+12-hellesylt-norway.jpg	Hellesylt, Norway
+13-bohinj-slovenia.jpg	Lake Bohinj, Slovenia
+14-glacier-lake.jpg	Glacier and Lake
+15-emerald-lake.jpg	Emerald Lake & Mountains
+16-glacier-point-yosemite.jpg	Glacier Point, Yosemite
+17-occitanie-france.jpg	Taüll, Catalan Pyrenees, Spain
+18-bryce-canyon-usa.jpg	Bryce Canyon, Utah
+19-blue-horizons.jpg	Blue Horizons & Emerald Shores
+20-alps-switzerland.jpg	Swiss Alps, Switzerland
+21-golden-meadow.jpg	Golden Meadow in the Mountains
+22-mount-baker.jpg	Mount Baker, Washington
+23-dolomite-mountains.jpg	Dolomite Mountains, Italy
+24-corsica-coast.jpg	Corsica Coast, France
+25-cloudy-coastline.jpg	Cloudy Coastline
+26-cascade-lake-tahoe.jpg	Cascade Lake, Lake Tahoe
+27-dolomites-sunset.jpg	Dolomites at Sunset, Italy
+28-northern-ireland-bay.jpg	Coastal Bay Cliffs, Northern Ireland
+29-alpine-waterscape.jpg	Alpine Waterscape & Mountain Peaks
+30-cannon-beach-usa.jpg	Cannon Beach, Oregon
+31-aoraki-new-zealand.jpg	Aoraki Sunrise, New Zealand
+32-iceland-shoreline.jpg	Iceland Shoreline at Sunset
+33-atacama-chile.jpg	Atacama Desert, Chile

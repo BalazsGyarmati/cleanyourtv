@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.DisplayMetrics;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import java.io.File;
@@ -127,6 +128,7 @@ final class ClockScene {
         glowOff = !cfg.clockGlow;
         if (glowOff) ambient.setBackground(null);
         if (!cfg.clockWallpaper) return;
+        if (cfg.textShadow) haloText(content, ctx.getResources().getDisplayMetrics().density);
         // What Home plays, and Config puts the single wallpaper in it when a theme has no collection.
         // Reading cfg.wallpaper first held the screensaver on wallpaper.jpg while Home rotated.
         if (cfg.wallpapers.isEmpty()) {
@@ -265,5 +267,22 @@ final class ClockScene {
         glowColor = color;
         int c = color & 0x00FFFFFF;
         glow.setColors(new int[]{0x40000000 | c, 0x14000000 | c, 0x00000000 | c});
+    }
+
+    /**
+     * text_shadow over the wallpaper: Home's dark halo on the clock and date, which are near opaque so the halo is
+     * too, and no clipping parent, which would cut the halo off as a dark box.
+     */
+    private static void haloText(View view, float density) {
+        if (view instanceof android.widget.TextView) {
+            android.widget.TextView text = (android.widget.TextView) view;
+            text.setShadowLayer(5 * density, 0, density, 0xFF000000);
+            text.setTextColor(0xE6FFFFFF);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            group.setClipChildren(false);
+            for (int i = 0; i < group.getChildCount(); i++) haloText(group.getChildAt(i), density);
+        }
+        if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).setClipChildren(false);
     }
 }

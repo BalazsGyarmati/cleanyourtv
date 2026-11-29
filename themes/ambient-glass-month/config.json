@@ -19,6 +19,8 @@
   "wallpaper_order": "sequential",
   "wallpaper_true_color": false,
   "wallpaper_dim": 0,
+  "edge_scrim": 30,
+  "text_shadow": true,
   "ambient_glow": false,
   "app_glow": false,
   "header_white": true,

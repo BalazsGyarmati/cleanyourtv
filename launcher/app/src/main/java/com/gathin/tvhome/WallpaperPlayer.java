@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -46,6 +49,8 @@ final class WallpaperPlayer {
     private final int height;
     /** wallpaper_dim as an ARGB black, painted into each picture once instead of a full-screen shade view. */
     private final int dimColor;
+    /** edge_scrim as an alpha, 0 to 153: painted into the top and bottom of each picture with dimColor. */
+    private final int edgeAlpha;
     /** The picture on screen, released once the next one has been drawn. */
     private Bitmap current;
     private boolean active;
@@ -72,6 +77,7 @@ final class WallpaperPlayer {
         bitmapConfig = config.wallpaperTrueColor ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
         // The dim is painted into the picture (decode), so no full-screen shade layer is drawn on every frame.
         dimColor = config.wallpaperDim > 0 ? (config.wallpaperDim * 255 / 100) << 24 : 0;
+        edgeAlpha = config.edgeScrim * 255 / 100;
         order = config.wallpaperOrder;
         preferences = context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE);
         moods = config.wallpaperMoods;
@@ -92,7 +98,7 @@ final class WallpaperPlayer {
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         names = config.wallpaperCaptions && config.wallpaperEnabled && !files.isEmpty()
                 ? WallpaperCaptions.read(files.get(0).getParentFile()) : Collections.emptyMap();
-        caption = names.isEmpty() ? null : makeCaption(context, root);
+        caption = names.isEmpty() ? null : makeCaption(context, root, config.textShadow);
         if (config.wallpaperEnabled && !files.isEmpty()) {
             root.addView(image, 0, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -210,12 +216,14 @@ final class WallpaperPlayer {
      * below the buttons' row rather than flush against it; the offset is fixed, so a taller top bar (font scale,
      * an extra date line) eats into that gap — and it has to stay clear of the clock block and of the tiles.
      */
-    private static TextView makeCaption(Context context, FrameLayout root) {
+    private static TextView makeCaption(Context context, FrameLayout root, boolean strong) {
         float dp = context.getResources().getDisplayMetrics().density;
         TextView text = new TextView(context);
         text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        text.setTextColor(0xD9FFFFFF);
-        text.setShadowLayer(6 * dp, 0, dp, 0xCC000000);
+        text.setTextColor(strong ? 0xF2FFFFFF : 0xD9FFFFFF);
+        // text_shadow: the header's tighter, opaque halo, which reads over a white sky where this soft one fades.
+        if (strong) text.setShadowLayer(5 * dp, 0, dp, 0xFF000000);
+        else text.setShadowLayer(6 * dp, 0, dp, 0xCC000000);
         // Room for the shadow (6 dp of blur, 1 dp down) inside the view: Home's root, and the layer a fade draws
         // through, cut everything at the view's edges, which left a hard-edged dark box around the text. The
         // margins below take the padding back, so the text stays where it was.
@@ -315,10 +323,11 @@ final class WallpaperPlayer {
             // and the GPU converts the full-screen picture on every frame: ~90% late frames on a MiTV-MOOQ1 (Mali,
             // Android 10) against 0% for the same picture without the profile.
             options.inPreferredColorSpace = android.graphics.ColorSpace.get(android.graphics.ColorSpace.Named.SRGB);
-            options.inMutable = dimColor != 0;
+            options.inMutable = dimColor != 0 || edgeAlpha != 0;
             Bitmap decoded = BitmapFactory.decodeFile(file.getPath(), options);
             if (decoded == null) return null;
             if (dimColor != 0) new Canvas(decoded).drawColor(dimColor);
+            if (edgeAlpha != 0) paintEdges(decoded);
             // One copy in GPU memory instead of a software bitmap plus its texture; the decode stays off the UI
             // thread for rotations, and Home's return no longer uploads 4-8 MB to the GPU.
             Bitmap gpu = decoded.copy(Bitmap.Config.HARDWARE, false);
@@ -328,5 +337,16 @@ final class WallpaperPlayer {
         } catch (Exception | OutOfMemoryError failure) {
             return null;
         }
+    }
+
+    /** edge_scrim: black at edgeAlpha on the top and bottom edges, gone by 35% of the height from each. */
+    private void paintEdges(Bitmap bitmap) {
+        int h = bitmap.getHeight(), w = bitmap.getWidth(), band = Math.round(h * 0.35f), edge = edgeAlpha << 24;
+        Canvas canvas = new Canvas(bitmap);
+        Paint paint = new Paint();
+        paint.setShader(new LinearGradient(0, 0, 0, band, edge, 0, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, band, paint);
+        paint.setShader(new LinearGradient(0, h - band, 0, h, 0, edge, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, h - band, w, h, paint);
     }
 }

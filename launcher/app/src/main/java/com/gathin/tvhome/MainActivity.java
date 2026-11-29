@@ -58,6 +58,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.SoundEffectConstants;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.animation.AnimationUtils;
@@ -897,6 +898,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             topButtons.setLayoutParams(tlp);
             topButtons.setGravity(Gravity.CENTER_VERTICAL);
         }
+        // Before the icon-only VPN pill saves its plain background below, so it keeps the darker fill.
+        if (cfg.textShadow) applyTextShadow();
         if (iconOnlyButtons) {
             if (cfg.wifiLabelWidth > 0) btnWifi.setMaxWidth(Math.round(cfg.wifiLabelWidth * density));
             else makeIconOnly(btnWifi);
@@ -2555,6 +2558,33 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // Keep each line where its own gravity put it (right in Hebrew) now that it no longer fills the column.
             textLp.gravity = ((TextView) text).getGravity() & Gravity.HORIZONTAL_GRAVITY_MASK;
             text.setLayoutParams(textLp);
+        }
+    }
+
+    /**
+     * text_shadow: a dark halo behind the header text and the focused app's name, stronger than the wallpaper
+     * caption's because the clock's light weight is thin, and a darker fill on the top-bar pills. A shadow layer, not
+     * blur: the text alone is drawn twice, and the wallpaper stays as it is.
+     */
+    private void applyTextShadow() {
+        float radius = 5 * density;
+        int[] halo = {R.id.greeting, R.id.clock, R.id.ampm, R.id.date, R.id.shamsiDate, R.id.lunarDate, R.id.heroName};
+        for (int id : halo) {
+            View v = findViewById(id);
+            if (!(v instanceof TextView)) continue;
+            ((TextView) v).setShadowLayer(radius, 0, density, 0xFF000000);
+            // The halo reaches past the text's own bounds; a clipping parent would cut it off as a dark box.
+            for (ViewParent p = v.getParent(); p instanceof ViewGroup && p != root; p = p.getParent()) {
+                ((ViewGroup) p).setClipChildren(false);
+            }
+        }
+        // The greeting's 55% white also makes its halo 55%: near opaque, so it reads over a light sky.
+        greetingColor = 0xE6FFFFFF;
+        greeting.setTextColor(greetingColor);
+        int[] pills = {R.id.btnInputs, R.id.btnWifi, R.id.btnVpn, R.id.btnReorder, R.id.btnLibraryTop, R.id.btnSettings};
+        for (int id : pills) {
+            View v = findViewById(id);
+            if (v != null) v.setBackgroundResource(R.drawable.pill_bg_dark);
         }
     }
 

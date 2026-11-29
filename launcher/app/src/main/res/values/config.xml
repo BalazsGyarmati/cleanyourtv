@@ -547,6 +547,14 @@
          home_idle_clock_minutes). Back keeps working as usual inside apps and Settings; only Home's own Back
          press changes. Off by default (Back does nothing on Home); a theme can set "back_opens_clock": true. -->
     <bool name="back_opens_clock">false</bool>
+    <!-- A soft dark halo behind Home's header text (greeting, clock, AM/PM, dates) and the focused app's name, and a
+         darker glass fill on the top-bar pills, so they stay readable over light wallpapers (sky, snow, ice) without
+         dimming the picture. Off by default; a theme can set "text_shadow": true. -->
+    <bool name="text_shadow">false</bool>
+    <!-- How dark the wallpaper's top and bottom edges are painted, 0 to 60 %, fading to nothing a third of the way in,
+         so the header and the dock read over light pictures while the middle stays untouched. Painted into the
+         picture once, like wallpaper_dim. 0 (off) by default; a theme can set "edge_scrim": 20. -->
+    <integer name="edge_scrim">0</integer>
     <!-- The clock screensaver (Home idle clock and the system screensaver) over Home's wallpaper instead of black with
          a coloured glow. The clock still moves every minute. Can also be set with "clock_wallpaper" in a theme. -->
     <bool name="clock_wallpaper">false</bool>
